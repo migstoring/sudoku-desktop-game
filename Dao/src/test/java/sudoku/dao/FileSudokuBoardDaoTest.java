@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Assertions;
 import sudoku.dao.factories.SudokuBoardDaoFactory;
 import sudoku.dao.interfaces.Dao;
 import sudoku.model.exceptions.FillingBoardSudokuException;
-import sudoku.model.models.SudokuBoard;
+import sudoku.model.models.*;
 import sudoku.model.solver.BacktrackingSudokuSolver;
 
 public class FileSudokuBoardDaoTest {
@@ -68,6 +68,41 @@ public class FileSudokuBoardDaoTest {
             Assertions.fail();
         }
 
+    }
+
+    @Test
+    public void testVerifyBoardMetaData() {
+        SudokuField field;
+        SudokuRow row;
+        SudokuColumn column;
+        SudokuBox box;
+        int size;
+        SudokuBoard testBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        try {
+            testBoard.solveGame();
+        } catch (FillingBoardSudokuException e) {
+            e.printStackTrace();
+        }
+
+        testBoard.setField(0, 0, 5);
+        testBoard.setField(0, 5, 9);
+        testBoard.setField(4, 7, 2);
+
+        assertNotNull(testBoard);
+
+        field = testBoard.getField(0, 0);
+        row = testBoard.getRow(0);
+        column = testBoard.getColumn(7);
+        box = testBoard.getBox(0);
+        size = testBoard.getSize();
+
+        assertEquals(5, field.getValue());
+        assertEquals(5, row.getFields()[0].getValue());
+        assertEquals(9, row.getFields()[5].getValue());
+        assertEquals(2, column.getFields()[4].getValue());
+        assertEquals(5, box.getFields()[0].getValue());
+        assertEquals(9, size);
     }
 
 }

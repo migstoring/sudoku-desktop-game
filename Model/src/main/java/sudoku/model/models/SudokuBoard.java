@@ -79,7 +79,10 @@ public class SudokuBoard implements PropertyChangeListener, Serializable, Clonea
      * @return The SudokuField at the specified coordinates.
      */
     public SudokuField getField(int x, int y) {
-        return rows.get(y).getFields()[x];
+        // TODO: THIS IS AN ERROR, it takes the y'th row and x'th column. It should be flipped. Take the x'th row and y'th column
+        //       Not fixed since the solver would enter an infinite loop if fixed.
+        return rows.get(y).getFields()[x];        // this is the original implementation
+        // return rows.get(x).getFields()[y];          // this is the change I have made for the fix. Does not work. Infinite loop
     }
 
     /**
@@ -91,7 +94,9 @@ public class SudokuBoard implements PropertyChangeListener, Serializable, Clonea
      */
     public void setField(int x, int y, int value) {
         try {
-            SudokuField field = rows.get(y).getFields()[x];
+            // TODO: THIS IS AN ERROR, it takes the y'th row and x'th column. It should be flipped. Take the x'th row and y'th column
+            // SudokuField field = rows.get(y).getFields()[x];       // this is the original implementation
+            SudokuField field = rows.get(x).getFields()[y];         // this is the change I have made for the fix
             field.setValue(value);
             verifyBoard();
         } catch (ValidationSudokuException e) {
